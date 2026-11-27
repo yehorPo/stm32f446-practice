@@ -253,6 +253,16 @@ Measured results (board at rest, then taps on the table):
 \* Deviation from the complementary filter. The taps were not identical between the runs, so the table compares
 filters within one run more reliably than across runs.
 
+![Tilt angle over a 52 s run: rest, a slow tilt to 45° and back, then taps on the table](docs/fusion-run.svg)
+
+All three angles follow a slow tilt. On taps, the averaged accelerometer jumps up to 19°, while the complementary
+filter stays within about 1.5°.
+
+![Taps on the table with Q = 0.001 and Q = 0.1, same scale](docs/fusion-taps-q.svg)
+
+A larger Q means "trust the gyro less". K rises from 0.121 to 0.703, and the Kalman angle tracks single raw
+accelerometer samples, so it ends up noisier than the 10-sample average shown in blue.
+
 Conclusion: with constant Q and R, the scalar Kalman filter becomes a fixed-gain complementary filter after a few
 steps. It is only better when Q and R change over time (for example, increasing R while |a| ≠ 1 g) or when it
 estimates more states (angle **and** gyro bias). The code currently uses Q = 0.1 °², the value from the last
